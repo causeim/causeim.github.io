@@ -64,29 +64,31 @@
           <div class="pub-thumb placeholder" aria-hidden="true">SFM</div>
         </a>
         <div class="pub-body">
-          <h3><a href="assets/papers/noh2026-sfm.pdf" target="_blank" rel="noopener" data-track-paper="sfm-2026">Kinematic and Load-Distribution Analysis of a 4-DOF Parallel Mechanism Built from Paired Coaxial Spherical Five-bar Sets</a></h3>
+          <h3><a href="assets/papers/noh2026-sfm.pdf" target="_blank" rel="noopener" data-track-paper="sfm-2026">The Spatial Five-bar Mechanism: Kinematics and Load Distribution of a 4-DOF Parallel Manipulator Built from Two Coaxial 5R Spherical Linkages</a></h3>
           <p class="pub-authors">
             <span class="me">Jaeho Noh</span>
           </p>
-          <p class="pub-venue">Manuscript &middot; target venue TBD &middot; 2026</p>
+          <p class="pub-venue">Manuscript &middot; target venue TBD &middot; First published Apr 27, 2026 &middot; Last revised Dec 4, 2026</p>
           <p class="pub-abstract">
             This paper proposes a <strong>Spatial Five-bar Mechanism (SFM)</strong>: a 4-DOF
             parallel mechanism built from two <em>Coaxial and Symmetric 5R Spherical Parallel
-            Mechanism (CoSy 5R-SPM)</em> sets that share a common rotation axis. Together with
-            the mechanism, I introduce a kinematic-performance framework tailored to its intended
-            use, formalizing three design goals — balanced vertical load sharing, a wide range of
-            motion, and low end-effector impedance — and three local indices to quantify them:
-            the <strong>Local Conditioning Index (LCI)</strong>, the <strong>Torque Amplification
-            Ratio (TAR)</strong>, and a newly proposed <strong>Load Distribution Index
-            (LDI)</strong>. The SFM's architecture is formalized as the radial vector sum of two
-            CoSy 5R-SPM outputs, which lets the forward / inverse kinematics and the Jacobian be
-            derived in closed form as the sum of two independent 2-DOF analyses. Evaluating LCI,
-            TAR, and LDI across the workspace shows that the SFM (i) reaches roughly 92% of its
-            enclosing sphere with in-principle unbounded coaxial rotation, (ii) shares
-            end-effector loads broadly evenly among its four actuators, and (iii) structurally
-            eliminates cascaded reflected rotor inertia at the end-effector. The mechanism is
-            compared against a matched 4-DOF serial manipulator and applied to two case studies —
-            an industrial robotic arm and a bipedal robot leg.
+            Mechanism (CoSy 5R-SPM)</em> sets that share a common rotation axis. I formalize three
+            design goals — balanced load sharing along the dominant load direction, a wide range of
+            motion, and low end-effector impedance — and three local indices to quantify them: the
+            <strong>Local Conditioning Index (LCI)</strong>, the <strong>Torque Amplification Ratio
+            (TAR)</strong>, and a newly proposed <strong>Load Distribution Index (LDI)</strong>.
+            Formalizing the SFM as the radial vector sum of the two set outputs gives closed-form
+            forward and inverse kinematics as two independent 2-DOF analyses, and the Jacobian as two
+            per-set Jacobians plus a single coupling term. The SFM's strength lies in how it shares and
+            sums actuator effort rather than in conditioning alone: at zero yaw the four actuators share
+            a load along the coaxial axis exactly equally (LDI<sub>y</sub> = 1 throughout the workspace)
+            and their torques add up along that axis (TAR<sub>y</sub> &asymp; 4 on the sagittal plane),
+            while all rotors stay at the base. The workspace covers 92% of the enclosing sphere with a
+            median LCI of 0.82. These benefits narrow as end-effector yaw grows: at 45&deg; the
+            rotational LCI falls to a median of 0.69 and the reachable fraction to 60%. A matched 4-DOF
+            serial arm has higher rotational but lower translational conditioning and none of the
+            load-sharing properties; two case studies — an industrial arm and a bipedal leg — show where
+            this trade-off pays off.
           </p>
           <div class="pub-actions">
             <a href="assets/papers/noh2026-sfm.pdf" target="_blank" rel="noopener" class="pub-tag pub-tag-primary" data-track-paper="sfm-2026">
@@ -111,9 +113,9 @@
               <button class="copy-btn" data-copy="bibtex-1">Copy</button>
 <pre id="bibtex-1">@unpublished{noh2026sfm,
   author  = {Noh, Jaeho},
-  title   = {Kinematic and Load-Distribution Analysis of a 4-{DOF}
-             Parallel Mechanism Built from Paired Coaxial Spherical
-             Five-bar Sets},
+  title   = {The Spatial Five-bar Mechanism: Kinematics and Load
+             Distribution of a 4-{DOF} Parallel Manipulator Built from
+             Two Coaxial {5R} Spherical Linkages},
   year    = {2026},
   note    = {Manuscript}
 }</pre>

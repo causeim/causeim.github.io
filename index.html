@@ -112,8 +112,8 @@
         <h3>Spatial Five-bar Mechanism (SFM)</h3>
         <p>
           A 4-DOF parallel mechanism built from two Coaxial and Symmetric 5R-SPM sets sharing one
-          rotation axis. Closed-form kinematics, broadly uniform load sharing across four
-          actuators, ~92% workspace ratio, unbounded coaxial rotation. Designed and prototyped
+          rotation axis. Closed-form kinematics, exactly equal load sharing along the coaxial axis at
+          zero yaw, ~92% workspace ratio, unbounded coaxial rotation. Designed and prototyped
           during my time at Cloudminds; manuscript now ready.
         </p>
         <div class="project-meta">
@@ -223,17 +223,18 @@
           <div class="pub-thumb placeholder" aria-hidden="true">SFM</div>
         </a>
         <div class="pub-body">
-          <h3><a href="assets/papers/noh2026-sfm.pdf" target="_blank" rel="noopener" data-track-paper="sfm-2026">Kinematic and Load-Distribution Analysis of a 4-DOF Parallel Mechanism Built from Paired Coaxial Spherical Five-bar Sets</a></h3>
+          <h3><a href="assets/papers/noh2026-sfm.pdf" target="_blank" rel="noopener" data-track-paper="sfm-2026">The Spatial Five-bar Mechanism: Kinematics and Load Distribution of a 4-DOF Parallel Manipulator Built from Two Coaxial 5R Spherical Linkages</a></h3>
           <p class="pub-authors"><span class="me">Jaeho Noh</span></p>
-          <p class="pub-venue">Manuscript &middot; 2026</p>
+          <p class="pub-venue">Manuscript &middot; First published Apr 27, 2026 &middot; Last revised Dec 4, 2026</p>
           <p class="pub-abstract">
             I propose the <strong>Spatial Five-bar Mechanism (SFM)</strong> — a 4-DOF parallel
-            mechanism built from two Coaxial and Symmetric 5R-SPM sets — and a local-index
-            framework (LCI, TAR, and the newly proposed LDI) that quantifies its load sharing,
-            workspace, and end-effector impedance. The radial-sum topology yields closed-form
-            kinematics, ~92% workspace-to-sphere ratio, unbounded coaxial rotation, and broadly
-            uniform load sharing across the four actuators. Two case studies — an industrial arm
-            and a bipedal leg — illustrate the regimes where these properties pay off.
+            mechanism built from two coaxial 5R spherical linkages — and a local-index framework
+            (LCI, TAR, and the newly proposed LDI). Kinematics come in closed form, and the Jacobian
+            is two per-set Jacobians plus one coupling term. At zero yaw the four actuators share a
+            coaxial-axis load exactly equally and sum their torques along it, with all rotors at the
+            base; the workspace covers 92% of its enclosing sphere. These benefits narrow as yaw grows,
+            and a matched serial arm has better rotational conditioning — the trade-off is mapped in
+            two case studies, an industrial arm and a bipedal leg.
           </p>
           <div class="pub-actions">
             <a href="assets/papers/noh2026-sfm.pdf" target="_blank" rel="noopener" class="pub-tag pub-tag-primary" data-track-paper="sfm-2026">

@@ -47,8 +47,8 @@
       <p class="subtitle">
         A <strong>4-DOF parallel mechanism</strong> built from two <em>Coaxial and Symmetric 5R
         Spherical Parallel Mechanism (CoSy 5R-SPM)</em> sets that share a common rotation axis.
-        The radial-sum topology yields closed-form kinematics, broadly uniform load sharing across
-        four actuators, a workspace reaching ≈92% of its enclosing sphere, and unbounded coaxial
+        The radial-sum topology yields closed-form kinematics, exactly equal sharing of a
+        coaxial-axis load among the four actuators at zero yaw, a workspace reaching ≈92% of its enclosing sphere, and unbounded coaxial
         rotation — designed for life-sized bipedal legs and high-payload arms.
       </p>
       <div class="badges">
@@ -88,7 +88,7 @@
           <div class="spec-value">Unbounded</div>
         </div>
         <div class="spec">
-          <div class="spec-label">Per-Gear Load (vertical, LDI≈1)</div>
+          <div class="spec-label">Per-Gear Load (vertical, near base axis)</div>
           <div class="spec-value">~1/4</div>
         </div>
         <div class="spec">
@@ -107,7 +107,7 @@
         Bipedal robots are leaving the lab and moving into long-duty-cycle deployments — warehouses,
         factories, service environments. Under those conditions <em>reducer fatigue life</em>
         becomes as central to commercial viability as raw performance: harmonic and cycloid gears
-        scale with load to the third (and tenth-third) power, so even modest reductions in peak
+        scale with load to the third (and ten-thirds) power, so even modest reductions in peak
         torque buy outsized service-life gains. The <strong>SFM</strong> takes this leverage as
         its design driver.
       </p>
@@ -115,8 +115,8 @@
         The mechanism is built from two <strong>Coaxial and Symmetric 5R-SPM (CoSy 5R-SPM)</strong>
         sets sharing a common rotation axis. Defining the end-effector position as the
         <em>radial vector sum</em> of the two outputs lets the full 4-DOF forward / inverse
-        kinematics and the Jacobian be written in closed form as the sum of two independent 2-DOF
-        analyses — a notable simplification for a 4-DOF parallel mechanism. The same closure
+        kinematics be written in closed form as two independent 2-DOF analyses, and the Jacobian as
+        two per-set Jacobians plus a single coupling term — a notable simplification for a 4-DOF parallel mechanism. The same closure
         carries the unbounded-rotation property of single coaxial 5R-SPMs into four degrees of
         freedom.
       </p>
@@ -124,7 +124,7 @@
       <div class="callout">
         <p>
           <strong>Three design goals (G1–G3).</strong>
-          <strong>G1</strong> balanced vertical load sharing across the four actuators (quantified
+          <strong>G1</strong> balanced load sharing along the dominant load direction (quantified
           by the newly proposed <em>Load Distribution Index</em>, LDI);
           <strong>G2</strong> a wide range of motion while keeping in-principle unbounded coaxial
           rotation;
@@ -154,7 +154,7 @@
         <li><strong>Radial-sum topology (paired CoSy 5R-SPM)</strong> — the end-effector position is the radial sum of the two CoSy 5R-SPM outputs; this closure lets each set be analyzed independently and reduces 4-DOF kinematics to two paired 2-DOF problems.</li>
         <li><strong>Coaxial input axes</strong> — all four input axes share one rotation axis, so the SFM inherits the unbounded-coaxial-rotation property of single coaxial 5R-SPMs and extends it to 4 DOFs.</li>
         <li><strong>All rotors at the base</strong> — placing every motor and reducer at the base eliminates the cascaded reflected rotor inertia that plagues serial chains; what reaches the end-effector is the link inertia alone.</li>
-        <li><strong>Three local performance indices</strong> — the Local Conditioning Index (LCI), Torque Amplification Ratio (TAR), and the newly introduced Load Distribution Index (LDI) — make G1–G3 quantitative pose by pose, with explicit ties to the Global Conditioning Index and Yoshikawa's manipulability.</li>
+        <li><strong>Three local performance indices</strong> — the Local Conditioning Index (LCI), Torque Amplification Ratio (TAR), and the newly introduced Load Distribution Index (LDI) — make G1–G3 quantitative pose by pose, with the LCI tied explicitly to the Global Conditioning Index and Yoshikawa's manipulability.</li>
         <li><strong>Closed-form Jacobian and singularity analysis</strong> — because each CoSy 5R-SPM has analytic kinematics, the SFM Jacobian and its singularity loci follow in closed form; control stays cheap despite the parallel topology.</li>
       </ul>
     </section>
@@ -166,13 +166,15 @@
       </div>
       <p>
         Harmonic and cycloid gears — the two reducer families most common in bipedal robots — have
-        expected lives that scale inversely with the third (and tenth-third) power of the applied
+        expected lives that scale inversely with the third (and ten-thirds) power of the applied
         torque. In poses where the SFM's LDI approaches unity, each of the four reducers carries
         roughly a quarter of the end-effector load, which under the cubic torque–life relation
         translates to an <strong>upper bound of (¼)<sup>−3</sup>&nbsp;=&nbsp;64×</strong> in
         service life. This is an <em>ideal upper bound</em> attained only where the LDI reaches
-        unity; the effective factor in practice is smaller, but still substantial enough to make
-        the SFM a strong candidate for long-duty-cycle robots where maintenance windows are scarce.
+        unity, which happens near the vertical line through the base at small yaw (LDI<sub>z</sub>
+        median 0.87 within 0.08&nbsp;m of it). Away from that line the vertical load is shared
+        unevenly (volume median LDI<sub>z</sub> &asymp; 0.25) and the benefit shrinks accordingly,
+        yet it remains substantial enough to make the SFM a strong candidate for long-duty-cycle robots where maintenance windows are scarce.
       </p>
     </section>
 
@@ -315,12 +317,13 @@
       <article class="card">
         <h3>1. Industrial Robotic Arm</h3>
         <p>
-          With the coaxial joint <em>vertical</em>, gravitational load is shared evenly across the
-          four reducers throughout the workspace, so they age at comparable rates and synchronized
-          replacement cycles become feasible. With the coaxial joint aligned to the
-          <em>frontal axis</em>, the four actuator outputs sum directly along the vertical
-          direction and each reducer carries ~1/4 of the end-effector load — buying the upper-bound
-          ≤64× reducer-life extension where the LDI reaches unity. Either configuration suits
+          With the coaxial joint <em>vertical</em>, gravity becomes a load along the coaxial axis,
+          which at zero yaw is shared exactly evenly across the four reducers throughout the
+          workspace (LDI<sub>y</sub> = 1; median 0.58 at 24&deg; yaw), so they age at comparable
+          rates and synchronized replacement cycles become feasible. With the coaxial joint aligned
+          to the <em>frontal axis</em>, the arm gains payload and a tall workspace; near the vertical
+          line through the base and at small yaw each reducer carries close to 1/4 of the
+          end-effector load — the ideal ≤64× reducer-life upper bound. Either configuration suits
           long-duty-cycle robots where maintenance windows are scarce.
         </p>
         <div class="badges" style="margin-top: 0.5rem;">
@@ -442,9 +445,9 @@
           <div class="pub-thumb placeholder" aria-hidden="true">SFM</div>
         </a>
         <div class="pub-body">
-          <h3><a href="assets/papers/noh2026-sfm.pdf" target="_blank" rel="noopener" data-track-paper="sfm-2026">Kinematic and Load-Distribution Analysis of a 4-DOF Parallel Mechanism Built from Paired Coaxial Spherical Five-bar Sets</a></h3>
+          <h3><a href="assets/papers/noh2026-sfm.pdf" target="_blank" rel="noopener" data-track-paper="sfm-2026">The Spatial Five-bar Mechanism: Kinematics and Load Distribution of a 4-DOF Parallel Manipulator Built from Two Coaxial 5R Spherical Linkages</a></h3>
           <p class="pub-authors"><span class="me">Jaeho Noh</span></p>
-          <p class="pub-venue">Manuscript &middot; 2026</p>
+          <p class="pub-venue">Manuscript &middot; First published Apr 27, 2026 &middot; Last revised Dec 4, 2026</p>
           <div class="pub-actions">
             <a href="assets/papers/noh2026-sfm.pdf" target="_blank" rel="noopener" class="pub-tag pub-tag-primary" data-track-paper="sfm-2026">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:0.25rem"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
