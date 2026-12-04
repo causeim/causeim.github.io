@@ -10,8 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%230969da'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='55' font-family='sans-serif' font-weight='700' fill='white'%3EC%3C/text%3E%3C/svg%3E" />
-  <!-- GoatCounter analytics — privacy-friendly, no cookies. Dashboard: https://causeim.goatcounter.com -->
-  <script data-goatcounter="https://causeim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <!-- Umami Cloud analytics — cookieless. Dashboard: https://cloud.umami.is -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="71d9c307-dddd-43b5-b782-28f0c8aef85e"></script>
 </head>
 <body>
   <header class="site-header">
@@ -72,23 +72,32 @@
           <p class="pub-abstract">
             This paper proposes a <strong>Spatial Five-bar Mechanism (SFM)</strong>: a 4-DOF
             parallel mechanism built from two <em>Coaxial and Symmetric 5R Spherical Parallel
-            Mechanism (CoSy 5R-SPM)</em> sets that share a common rotation axis. I formalize three
-            design goals — balanced load sharing along the dominant load direction, a wide range of
-            motion, and low end-effector impedance — and three local indices to quantify them: the
-            <strong>Local Conditioning Index (LCI)</strong>, the <strong>Torque Amplification Ratio
-            (TAR)</strong>, and a newly proposed <strong>Load Distribution Index (LDI)</strong>.
-            Formalizing the SFM as the radial vector sum of the two set outputs gives closed-form
-            forward and inverse kinematics as two independent 2-DOF analyses, and the Jacobian as two
-            per-set Jacobians plus a single coupling term. The SFM's strength lies in how it shares and
-            sums actuator effort rather than in conditioning alone: at zero yaw the four actuators share
-            a load along the coaxial axis exactly equally (LDI<sub>y</sub> = 1 throughout the workspace)
-            and their torques add up along that axis (TAR<sub>y</sub> &asymp; 4 on the sagittal plane),
-            while all rotors stay at the base. The workspace covers 92% of the enclosing sphere with a
-            median LCI of 0.82. These benefits narrow as end-effector yaw grows: at 45&deg; the
-            rotational LCI falls to a median of 0.69 and the reachable fraction to 60%. A matched 4-DOF
-            serial arm has higher rotational but lower translational conditioning and none of the
-            load-sharing properties; two case studies — an industrial arm and a bipedal leg — show where
-            this trade-off pays off.
+            Mechanism (CoSy 5R-SPM)</em> sets that share a common rotation axis. Together with
+            the mechanism, we introduce a kinematic performance framework tailored to its
+            intended use. We first formalize three design goals (balanced load sharing along the
+            dominant load direction, a wide range of motion, and low end-effector impedance) and
+            define a set of local performance indices that quantify mechanism-level dexterity,
+            torque amplification, and load distribution: the <strong>Local Conditioning Index
+            (LCI)</strong>, the <strong>Torque Amplification Ratio (TAR)</strong>, and a newly
+            proposed <strong>Load Distribution Index (LDI)</strong>. The relation of the LCI to
+            the established Global Conditioning Index and Yoshikawa's manipulability is made
+            explicit. The SFM's architecture is then formalized as the radial vector sum of the
+            two CoSy 5R-SPM outputs. This choice lets us derive the forward and inverse
+            kinematics in closed form as two independent 2-DOF analyses, and the Jacobian as two
+            per-set Jacobians plus a single coupling term, a significant simplification for a
+            4-DOF parallel mechanism. Using the resulting Jacobian, we evaluate LCI, TAR, and
+            LDI across the workspace. The SFM's strength lies in how it shares and sums actuator
+            effort rather than in conditioning alone: at zero yaw, the four actuators share a
+            load along the coaxial axis exactly equally (LDI<sub>y</sub> = 1 throughout the
+            workspace) and their torques add up along the coaxial axis (TAR<sub>y</sub> &asymp;
+            4 on the sagittal plane), while all rotors stay at the base. The workspace covers
+            92% of the enclosing sphere with a median LCI of 0.82. These benefits narrow as the
+            end-effector yaw grows: at |&theta;<sub>y</sub>| = 45&deg;, the rotational LCI falls
+            to a median of 0.68 and the reachable fraction to 59%. A comparison with a matched
+            4-DOF serial manipulator at zero yaw shows higher rotational but lower translational
+            conditioning for the serial arm, and none of the load-sharing properties, and two
+            application studies (an industrial robotic arm and a bipedal robot leg) illustrate
+            where this trade-off pays off.
           </p>
           <div class="pub-actions">
             <a href="assets/papers/noh2026-sfm.pdf" target="_blank" rel="noopener" class="pub-tag pub-tag-primary" data-track-paper="sfm-2026">
@@ -121,11 +130,6 @@
 }</pre>
             </div>
           </details>
-          <div class="pub-stats">
-            <span class="paper-clicks" data-paper-id="sfm-2026" title="Total outbound clicks tracked by GoatCounter">
-              <span class="paper-clicks-count">&mdash;</span>&nbsp;clicks
-            </span>
-          </div>
         </div>
       </article>
     </section>
@@ -154,11 +158,6 @@
             <span class="pub-tag">Parallel mechanism</span>
             <span class="pub-tag">Whole-body control</span>
             <a href="projects.html#earlier-projects" class="pub-tag">Centaur project &rarr;</a>
-          </div>
-          <div class="pub-stats">
-            <span class="paper-clicks" data-paper-id="iros-2022-centaur" title="Total outbound clicks tracked by GoatCounter">
-              <span class="paper-clicks-count">&mdash;</span>&nbsp;clicks
-            </span>
           </div>
         </div>
       </article>
@@ -190,11 +189,6 @@
             <span class="pub-tag">High torque density</span>
             <span class="pub-tag">Parallel mechanism</span>
           </div>
-          <div class="pub-stats">
-            <span class="paper-clicks" data-paper-id="iros-2020-cosmo-arm" title="Total outbound clicks tracked by GoatCounter">
-              <span class="paper-clicks-count">&mdash;</span>&nbsp;clicks
-            </span>
-          </div>
         </div>
       </article>
 
@@ -217,11 +211,6 @@
             <span class="pub-tag">Exoskeleton</span>
             <span class="pub-tag">Singular mechanism</span>
             <span class="pub-tag">Industrial</span>
-          </div>
-          <div class="pub-stats">
-            <span class="paper-clicks" data-paper-id="mdpi-2020-kare1" title="Total outbound clicks tracked by GoatCounter">
-              <span class="paper-clicks-count">&mdash;</span>&nbsp;clicks
-            </span>
           </div>
         </div>
       </article>
@@ -252,11 +241,6 @@
             <span class="pub-tag">Kinematics</span>
             <span class="pub-tag">Torque analysis</span>
           </div>
-          <div class="pub-stats">
-            <span class="paper-clicks" data-paper-id="iros-2019-e-cosmo" title="Total outbound clicks tracked by GoatCounter">
-              <span class="paper-clicks-count">&mdash;</span>&nbsp;clicks
-            </span>
-          </div>
         </div>
       </article>
     </section>
@@ -286,11 +270,6 @@
             <span class="pub-tag">Thermal design</span>
             <span class="pub-tag">Multi-DOF robotics</span>
           </div>
-          <div class="pub-stats">
-            <span class="paper-clicks" data-paper-id="mdpi-2018-cosmo" title="Total outbound clicks tracked by GoatCounter">
-              <span class="paper-clicks-count">&mdash;</span>&nbsp;clicks
-            </span>
-          </div>
         </div>
       </article>
     </section>
@@ -319,11 +298,6 @@
             <span class="pub-tag">Exoskeleton</span>
             <span class="pub-tag">4-bar linkage</span>
             <span class="pub-tag">Singular configuration</span>
-          </div>
-          <div class="pub-stats">
-            <span class="paper-clicks" data-paper-id="iecon-2016-4bar" title="Total outbound clicks tracked by GoatCounter">
-              <span class="paper-clicks-count">&mdash;</span>&nbsp;clicks
-            </span>
           </div>
         </div>
       </article>
@@ -420,11 +394,6 @@
   <footer class="site-footer">
     <p>
       &copy; <span id="year">2026</span> Jaeho Noh &middot;
-      <span class="site-counter" title="Visitors tracked by GoatCounter">
-        <svg class="counter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span id="site-views">&mdash;</span>&nbsp;views
-      </span> &middot;
-      <a href="https://causeim.goatcounter.com" target="_blank" rel="noopener">Analytics</a> &middot;
       <a href="https://sites.google.com/view/causeim" target="_blank" rel="noopener">Legacy site</a>
     </p>
   </footer>

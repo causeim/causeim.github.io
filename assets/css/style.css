@@ -1130,32 +1130,6 @@ section + section {
   line-height: 1.85;
 }
 
-.site-counter {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.1rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.site-counter:hover {
-  border-color: var(--text-subtle);
-  color: var(--text);
-}
-
-.site-counter .counter-icon {
-  width: 13px;
-  height: 13px;
-  opacity: 0.85;
-}
-
-.site-counter #site-views {
-  font-weight: 600;
-}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 720px) {
@@ -1225,30 +1199,3 @@ section + section {
 
 .text-muted { color: var(--text-muted); }
 .small { font-size: 0.875rem; }
-
-
-/* ---------- Per-paper click counter (bottom-of-card stats line) ---------- */
-.pub-stats {
-  margin-top: 0.65rem;
-  padding-top: 0.5rem;
-  border-top: 1px dashed var(--border);
-  text-align: right;
-  font-size: 0.7rem;
-  color: var(--text-subtle);
-  line-height: 1.4;
-}
-
-.paper-clicks {
-  display: inline;
-  padding: 0;
-  border: none;
-  background: none;
-  color: inherit;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
-}
-
-.paper-clicks .paper-clicks-count {
-  font-weight: 600;
-  color: var(--text-muted);
-}

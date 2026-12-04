@@ -10,8 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%230969da'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='55' font-family='sans-serif' font-weight='700' fill='white'%3EC%3C/text%3E%3C/svg%3E" />
-  <!-- GoatCounter analytics — privacy-friendly, no cookies. Dashboard: https://causeim.goatcounter.com -->
-  <script data-goatcounter="https://causeim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <!-- Umami Cloud analytics — cookieless. Dashboard: https://cloud.umami.is -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="71d9c307-dddd-43b5-b782-28f0c8aef85e"></script>
 </head>
 <body>
   <header class="site-header">
@@ -92,8 +92,8 @@
           <div class="spec-value">~1/4</div>
         </div>
         <div class="spec">
-          <div class="spec-label">Gear-Life Upper Bound</div>
-          <div class="spec-value">≤ 64&times;</div>
+          <div class="spec-label">Reducer Life vs. Serial Arm (near base axis)</div>
+          <div class="spec-value">~3–8&times;</div>
         </div>
       </div>
     </section>
@@ -154,8 +154,8 @@
         <li><strong>Radial-sum topology (paired CoSy 5R-SPM)</strong> — the end-effector position is the radial sum of the two CoSy 5R-SPM outputs; this closure lets each set be analyzed independently and reduces 4-DOF kinematics to two paired 2-DOF problems.</li>
         <li><strong>Coaxial input axes</strong> — all four input axes share one rotation axis, so the SFM inherits the unbounded-coaxial-rotation property of single coaxial 5R-SPMs and extends it to 4 DOFs.</li>
         <li><strong>All rotors at the base</strong> — placing every motor and reducer at the base eliminates the cascaded reflected rotor inertia that plagues serial chains; what reaches the end-effector is the link inertia alone.</li>
-        <li><strong>Three local performance indices</strong> — the Local Conditioning Index (LCI), Torque Amplification Ratio (TAR), and the newly introduced Load Distribution Index (LDI) — make G1–G3 quantitative pose by pose, with the LCI tied explicitly to the Global Conditioning Index and Yoshikawa's manipulability.</li>
-        <li><strong>Closed-form Jacobian and singularity analysis</strong> — because each CoSy 5R-SPM has analytic kinematics, the SFM Jacobian and its singularity loci follow in closed form; control stays cheap despite the parallel topology.</li>
+        <li><strong>Three local performance indices</strong> — the Local Conditioning Index (LCI), Torque Amplification Ratio (TAR), and the newly introduced Load Distribution Index (LDI) — make G1 and G2 quantitative pose by pose (G3 follows from the topology), with the LCI tied explicitly to the Global Conditioning Index and Yoshikawa's manipulability.</li>
+        <li><strong>Closed-form Jacobian and singularity analysis</strong> — because each CoSy 5R-SPM has analytic kinematics, the SFM Jacobian and its singularity loci follow in closed form.</li>
       </ul>
     </section>
 
@@ -167,14 +167,14 @@
       <p>
         Harmonic and cycloid gears — the two reducer families most common in bipedal robots — have
         expected lives that scale inversely with the third (and ten-thirds) power of the applied
-        torque. In poses where the SFM's LDI approaches unity, each of the four reducers carries
-        roughly a quarter of the end-effector load, which under the cubic torque–life relation
-        translates to an <strong>upper bound of (¼)<sup>−3</sup>&nbsp;=&nbsp;64×</strong> in
-        service life. This is an <em>ideal upper bound</em> attained only where the LDI reaches
-        unity, which happens near the vertical line through the base at small yaw (LDI<sub>z</sub>
+        torque. In poses where the SFM's LDI approaches unity, the load is split almost equally
+        among the four reducers. Relative to a single actuator carrying the summed torque, that is
+        an <em>ideal</em> (¼)<sup>−3</sup>&nbsp;=&nbsp;64× life bound; relative to the matched
+        serial arm at the same poses, the peak joint torque is at most poses about 1.4–2× lower, i.e.
+        <strong>roughly 3–8× longer reducer life</strong>. Near-equal sharing happens near the vertical line through the base at small yaw (LDI<sub>z</sub>
         median 0.87 within 0.08&nbsp;m of it). Away from that line the vertical load is shared
-        unevenly (volume median LDI<sub>z</sub> &asymp; 0.25) and the benefit shrinks accordingly,
-        yet it remains substantial enough to make the SFM a strong candidate for long-duty-cycle robots where maintenance windows are scarce.
+        unevenly (volume median LDI<sub>z</sub> &asymp; 0.25) and the benefit shrinks accordingly.
+        Both mounting configurations still make the SFM a strong candidate for long-duty-cycle robots where maintenance windows are scarce.
       </p>
     </section>
 
@@ -323,7 +323,7 @@
           rates and synchronized replacement cycles become feasible. With the coaxial joint aligned
           to the <em>frontal axis</em>, the arm gains payload and a tall workspace; near the vertical
           line through the base and at small yaw each reducer carries close to 1/4 of the
-          end-effector load — the ideal ≤64× reducer-life upper bound. Either configuration suits
+          end-effector load — roughly 3–8× the reducer life of a matched serial arm at those poses. Either configuration suits
           long-duty-cycle robots where maintenance windows are scarce.
         </p>
         <div class="badges" style="margin-top: 0.5rem;">
@@ -336,19 +336,19 @@
       <article class="card">
         <h3>2. Bipedal Robot Leg</h3>
         <p>
-          A bipedal leg must produce vertical ground-reaction forces and velocities well above
-          body weight, demands a broad workspace for obstacle climbing and acrobatic motions, and
+          A bipedal leg must produce vertical ground-reaction forces well above body weight at
+          high joint velocities, demands a broad workspace for obstacle climbing and acrobatic motions, and
           needs a dedicated yaw DOF — each maps onto an SFM property documented in the paper.
           A pair of SFMs implementing both legs places <strong>all eight active joints at the
           base in a coaxial arrangement</strong>; under dynamic motion, the gyroscopic torque of
           the high-speed rotors becomes both easier to estimate and partially self-canceling
           within limits. A bipedal lower-body prototype based on this configuration was built and
-          validated at Cloudminds.
+          operated at Cloudminds.
         </p>
         <div class="badges" style="margin-top: 0.5rem;">
           <span class="badge">All rotors at base</span>
           <span class="badge">Dedicated yaw DOF</span>
-          <span class="badge">Prototype building</span>
+          <span class="badge">Prototype built</span>
         </div>
       </article>
     </section>
@@ -464,11 +464,6 @@
   <footer class="site-footer">
     <p>
       &copy; <span id="year">2026</span> Jaeho Noh &middot;
-      <span class="site-counter" title="Visitors tracked by GoatCounter">
-        <svg class="counter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span id="site-views">&mdash;</span>&nbsp;views
-      </span> &middot;
-      <a href="https://causeim.goatcounter.com" target="_blank" rel="noopener">Analytics</a> &middot;
       <a href="https://sites.google.com/view/causeim" target="_blank" rel="noopener">Legacy site</a>
     </p>
   </footer>
